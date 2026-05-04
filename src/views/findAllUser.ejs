@@ -1,0 +1,53 @@
+<div class="panel p-4 p-md-5">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h5 mb-0">User list</h2>
+    <span class="text-secondary small"><%= data.length %> record(s)</span>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table align-middle table-hover mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>ID</th>
+          <th>First name</th>
+          <th>Last name</th>
+          <th>Email</th>
+          <th>Address</th>
+          <th>Phone number</th>
+          <th>Role</th>
+          <th>Gender</th>
+          <th style="width: 180px;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (data && data.length) { %>
+          <% data.forEach((item) => { %>
+            <tr>
+              <td><%= item.id %></td>
+              <td><%= item.firstName %></td>
+              <td><%= item.lastName %></td>
+              <td><%= item.email %></td>
+              <td><%= item.address || '' %></td>
+              <td><%= item.phoneNumber || '' %></td>
+              <td><%= item.roleId || '0' %></td>
+              <td><%= item.gender ? 'Male' : 'Female' %></td>
+              <td>
+                <div class="d-flex gap-2">
+                  <a class="btn btn-outline-primary btn-sm" href="/edit-crud?id=<%= item.id %>">Edit</a>
+                  <form action="/delete-crud" method="POST" onsubmit="return confirm('Delete this user?');">
+                    <input type="hidden" name="id" value="<%= item.id %>">
+                    <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          <% }) %>
+        <% } else { %>
+          <tr>
+            <td colspan="9" class="text-center text-secondary py-4">No users found.</td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
